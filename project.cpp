@@ -2,42 +2,43 @@
 using namespace std;
 
 const int q_size = 3;
+int score = 0;
 
 const string type_name[3] = {"Animal","Object","Nature"};
-const string diff_name[3] = {"Easy","Normal","Hard"};
+const string diff_name[3] = {"Easy","Medium","Hard"};
 
 const string question[3][3][q_size] = {
     {//Animal
         {// Easy
             "I have a long neck and eat leaves from tall trees. What am I?",
-            "I have long ears, love to hop arround and eat carrots. What am I?",
-            "I swing from tree to tree using my tails and arms. What am I?"
+            "I have long ears, love to hop around and eat carrots. What am I?",
+            "I swing from tree to tree using my tail and arms. What am I?"
         },
-        {//Normal
+        {//Medium
             "The English alphabet goes from A to Z but my name goes from Z to A. What am I?",
-            "I have colourful wings and dance from flower to flower in the garden. What am I?",
+            "I have colorful wings and dance from flower to flower in the garden. What am I?",
             "My nose is long like a hose, my ears are big like fans, and I stomp loudly when walk."
         },
         {//Hard
             "I jumps when walk and sits when stands. What am I?",
-            "I hide my treasure in the tree hollows, my tall is big and fluffy. What am I?"
+            "I hide my treasure in the tree hollows, my tail is big and fluffy. What am I?",
             "I live at the freezing south, have wings I cannot fly with, and swim beneath the ice. What am I?"
         }
     },
     {//Object
         {// Easy
             "I have a tail and a head, but no body. What am I?",
-            "I start as a tree but end as something you wirte on. What am I?",
+            "I start as a tree but end as something you write on. What am I?",
             "I am round and bouncy! Bounce me with your hands or kick me with your feet."
         },
-        {//Normal
+        {//Medium
             "I have cities but no houses, mountains but no trees, water but no fish. What am I?",
             "I have two hands, a round face that spin all day, but I never move from sport. What am I?",
             "Blow me up and I grow big and round! What am I?"
         },
         {//Hard
             "I go up and down, but never move. What am I?",
-            "I have a neck without head, two arms without hands, and a body you can slip right into. What am I?"
+            "I have a neck without head, two arms without hands, and a body you can slip right into. What am I?",
             "I more eat, the smaller I get. What am I?"
         }
     },
@@ -47,7 +48,7 @@ const string question[3][3][q_size] = {
             "I rise in the morning and shine bright all day. What am I?",
             "After rain, I bend across the sky as bridge but nobody can climb. What am I?"
         },
-        {//Normal
+        {//Medium
             "I have no wings, but I can fly. I have no eyes, but I can cry. What am I?",
             "I breathe in what you breathe out, and grow taller every year. What am I?",
             "I come out at night. Sometimes I look like a curved boat, and sometimes like a round plate. What am I?"
@@ -73,17 +74,17 @@ const string answer[3][3][q_size] = {
                                         {
                                             {"rain","sun","rainbow"},
                                             {"cloud","tree","moon"},
-                                            {"fire","air","shawdow"}
+                                            {"fire","air","shadow"}
                                         }
                                     };
 const string hint[3][3][q_size] = {
                                     {//Animal
                                         {//Easy
                                             "I am the tallest animal at zoo!",
-                                            "I am famous for delivering Easter eggs."
+                                            "I am famous for delivering Easter eggs.",
                                             "I love bananas and make cheeky faces."
                                         },
-                                        {//Normal
+                                        {//Medium
                                             "I looks like a horse in black and white pajamas.",
                                             "I used to be a fuzzy caterpillar.",
                                             "I am the biggest animal on land."
@@ -100,7 +101,7 @@ const string hint[3][3][q_size] = {
                                             "Books are made of many sheets of me.",
                                             "I have no front and no back, looks the same no matter how I rolls."
                                         },
-                                        {//Normal
+                                        {//Medium
                                             "I am a drawing that helps you not get lost.",
                                             "I hang on the wall or sit on your nightstand to tell you time.",
                                             "You see lots of me at birthday parties."
@@ -117,7 +118,7 @@ const string hint[3][3][q_size] = {
                                             "Sunflowers always turn to face me.",
                                             "I have seven bright colors."
                                         },
-                                        {//Normal
+                                        {//Medium
                                             "I like cotton candy in the sky.",
                                             "Squirrels build nests in my branches.",
                                             "I hang in the dark night sky."
@@ -133,7 +134,8 @@ const string hint[3][3][q_size] = {
 void home()
 {
     cout << "Hello! Welcome to the Riddle Game!" << endl;
-    cout << "======================================" << endl << endl;
+    cout << "===================================" << endl;
+    cout << "Your current score: " << score << "p" << endl << endl;
 
 }
 
@@ -151,24 +153,30 @@ int check_choice(string prompt)
         cout << prompt;
         cin >> choice;
     }
+    cin.ignore(10000, '\n');
     return choice;
 }
 
 void ask_question(int type, int diff)
 {
     string player_ans;
-    int hp=5;
+    int hp=5, earn_score = 0;
+    cout << "-----------------------  "  << type_name[type] << " - " << diff_name[diff] << "  -----------------------" << endl;
+        cout << "There are " << q_size << " questions for this section.\nAnswer the questions. Type your answers in lowercase. "<<endl;
+        cout << "Think carefully before you answer, you only have 5 HP. Good Luck!" << endl << endl;
+
     for (int i=0; i<q_size; i++)
     {
-        cout << type_name[type] << "-" << diff_name[diff] << endl;
-        cout << "Current HP: " << hp << endl;
-
-        cout << question[type][diff][i] << endl;
-        cout << "Your answer is?: ";
-        cin >> player_ans;
+        cout << "===============================================================" << endl;
+        cout << "Current HP: " << hp << "\tScore: " << score << endl << "-------------------------"<< endl;
+        cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
+        cout << " A: ";
+        getline (cin, player_ans);
         while (player_ans != answer[type][diff][i])
         {
             hp = hp -1;
+            score = score - 5;
+            earn_score -= 5;
             if (hp == 0)
             {
                 cout << "Game over! You ran out of HP." << endl;
@@ -177,14 +185,32 @@ void ask_question(int type, int diff)
             cout << "\nWrong, let's try again." << endl;
             cout << "Hint: " <<hint[type][diff][i] << endl << endl;
 
-            cout << "Current HP: " << hp << endl;
-            cout << question[type][diff][i] << endl;
-            cout << "Your answer is?: ";
-            cin >> player_ans;
+
+            cout << "\nCurrent HP: " << hp << "\tScore: " << score << endl << "-------------------------"<< endl;
+            cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
+            cout << " A: ";
+            getline (cin, player_ans);
         }
-        cout << "\nGood!\n\n";
+        cout << "\nGood! That's right!\n\n";
+        if (diff == 0){
+            score = score + 10;
+            earn_score +=10;
+            cout << "   + 10p !   \n\n";
+            }
+        else if (diff == 1){
+            score = score + 20;
+            earn_score +=20;
+            cout << "   + 20p !!   \n\n";
+            }
+        else{
+            score = score + 30;
+            earn_score +=30;
+            cout << "   + 30p !!!   \n\n";
+            }
     }
-    cout << "\nCongratulations! You finished all the riddles!" << endl;
+    cout << "\nCongratulations! You finished all the riddles of this section!" << endl;
+    cout << "You earned " << earn_score << "p in this section!" << endl;
+    cout << "===============================================================" << endl << endl;
 }
 
 char ask_option()
@@ -234,8 +260,11 @@ int main()
 
         if (opt == 'y' || opt == 'Y')
             system("cls");
-        else
+        else{
+            cout << "\n\nYour score: " << score << endl;
+            cout << "Thank you! See you next time. :)" << endl;
             break;
+        }
     }
     while (opt == 'y' || opt == 'Y');
 
