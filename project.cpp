@@ -1,0 +1,242 @@
+#include <iostream>
+using namespace std;
+
+const int q_size = 3;
+
+const string type_name[3] = {"Animal","Object","Nature"};
+const string diff_name[3] = {"Easy","Normal","Hard"};
+
+const string question[3][3][q_size] = {
+    {//Animal
+        {// Easy
+            "I have a long neck and eat leaves from tall trees. What am I?",
+            "I have long ears, love to hop arround and eat carrots. What am I?",
+            "I swing from tree to tree using my tails and arms. What am I?"
+        },
+        {//Normal
+            "The English alphabet goes from A to Z but my name goes from Z to A. What am I?",
+            "I have colourful wings and dance from flower to flower in the garden. What am I?",
+            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when walk."
+        },
+        {//Hard
+            "I jumps when walk and sits when stands. What am I?",
+            "I hide my treasure in the tree hollows, my tall is big and fluffy. What am I?"
+            "I live at the freezing south, have wings I cannot fly with, and swim beneath the ice. What am I?"
+        }
+    },
+    {//Object
+        {// Easy
+            "I have a tail and a head, but no body. What am I?",
+            "I start as a tree but end as something you wirte on. What am I?",
+            "I am round and bouncy! Bounce me with your hands or kick me with your feet."
+        },
+        {//Normal
+            "I have cities but no houses, mountains but no trees, water but no fish. What am I?",
+            "I have two hands, a round face that spin all day, but I never move from sport. What am I?",
+            "Blow me up and I grow big and round! What am I?"
+        },
+        {//Hard
+            "I go up and down, but never move. What am I?",
+            "I have a neck without head, two arms without hands, and a body you can slip right into. What am I?"
+            "I more eat, the smaller I get. What am I?"
+        }
+    },
+    {//Nature
+        {// Easy
+            "I fall down but never get hurt and the ground is wet. What am I?",
+            "I rise in the morning and shine bright all day. What am I?",
+            "After rain, I bend across the sky as bridge but nobody can climb. What am I?"
+        },
+        {//Normal
+            "I have no wings, but I can fly. I have no eyes, but I can cry. What am I?",
+            "I breathe in what you breathe out, and grow taller every year. What am I?",
+            "I come out at night. Sometimes I look like a curved boat, and sometimes like a round plate. What am I?"
+        },
+        {//Hard
+            "I grows when i eats, but dies when i drinks. What am I?",
+            "You cannot see me and I always touch you. What am I?",
+            "I follow you everywhere in the sunshine, but I hide when it gets dark. What am I?"
+        }
+    }
+                                        };
+const string answer[3][3][q_size] = {
+                                        {
+                                           {"giraffe","rabbit","monkey"},
+                                           {"zebra","butterfly","elephant"},
+                                           {"kangaroo","squirrel","penguin"}
+                                        },
+                                        {
+                                            {"coin","paper","ball"},
+                                            {"map","clock","balloon"},
+                                            {"staircase","clothes","eraser"}
+                                        },
+                                        {
+                                            {"rain","sun","rainbow"},
+                                            {"cloud","tree","moon"},
+                                            {"fire","air","shawdow"}
+                                        }
+                                    };
+const string hint[3][3][q_size] = {
+                                    {//Animal
+                                        {//Easy
+                                            "I am the tallest animal at zoo!",
+                                            "I am famous for delivering Easter eggs."
+                                            "I love bananas and make cheeky faces."
+                                        },
+                                        {//Normal
+                                            "I looks like a horse in black and white pajamas.",
+                                            "I used to be a fuzzy caterpillar.",
+                                            "I am the biggest animal on land."
+                                        },
+                                        {//Hard
+                                            "I has a pocket and loves to hop.",
+                                            "I am a super fast tree climber.",
+                                            "I am a chubby black-and-white animal."
+                                        }
+                                    },
+                                    {//Object
+                                        {//Easy
+                                            "I make a clink-clink sound when shaken.",
+                                            "Books are made of many sheets of me.",
+                                            "I have no front and no back, looks the same no matter how I rolls."
+                                        },
+                                        {//Normal
+                                            "I am a drawing that helps you not get lost.",
+                                            "I hang on the wall or sit on your nightstand to tell you time.",
+                                            "You see lots of me at birthday parties."
+                                        },
+                                        {//Hard
+                                            "I am long flowing water where little fish swim.",
+                                            "I stays the same size so you need bigger ones as you grow taller.",
+                                            "I live inside pencil case."
+                                        }
+                                    },
+                                    {//Nature
+                                        {//Easy
+                                            "You need a umbrella when I fall down!",
+                                            "Sunflowers always turn to face me.",
+                                            "I have seven bright colors."
+                                        },
+                                        {//Normal
+                                            "I like cotton candy in the sky.",
+                                            "Squirrels build nests in my branches.",
+                                            "I hang in the dark night sky."
+                                        },
+                                        {//Hard
+                                            "I am hot and bright red. Don't touch me!",
+                                            "I fill up balloons and tires.",
+                                            "A dark copy of you on the ground"
+                                        }
+                                    }
+                                };
+
+void home()
+{
+    cout << "Hello! Welcome to the Riddle Game!" << endl;
+    cout << "======================================" << endl << endl;
+
+}
+
+int check_choice(string prompt)
+{
+    int choice;
+    cout << prompt;
+    cin >> choice;
+
+    while(!cin >> choice || choice > 3 || choice < 1)
+    {
+        cin.clear();
+        cin.ignore(10000,'\n');
+        cout << "\nInvalid input, try again." << endl;
+        cout << prompt;
+        cin >> choice;
+    }
+    return choice;
+}
+
+void ask_question(int type, int diff)
+{
+    string player_ans;
+    int hp=5;
+    for (int i=0; i<q_size; i++)
+    {
+        cout << type_name[type] << "-" << diff_name[diff] << endl;
+        cout << "Current HP: " << hp << endl;
+
+        cout << question[type][diff][i] << endl;
+        cout << "Your answer is?: ";
+        cin >> player_ans;
+        while (player_ans != answer[type][diff][i])
+        {
+            hp = hp -1;
+            if (hp == 0)
+            {
+                cout << "Game over! You ran out of HP." << endl;
+                return;
+            }
+            cout << "\nWrong, let's try again." << endl;
+            cout << "Hint: " <<hint[type][diff][i] << endl << endl;
+
+            cout << "Current HP: " << hp << endl;
+            cout << question[type][diff][i] << endl;
+            cout << "Your answer is?: ";
+            cin >> player_ans;
+        }
+        cout << "\nGood!\n\n";
+    }
+    cout << "\nCongratulations! You finished all the riddles!" << endl;
+}
+
+char ask_option()
+{
+    char opt;
+
+    cout << "\nDo you want to try again(Y/N): ";
+    cin >> opt;
+
+    while(!cin >> opt || (opt != 'y' && opt != 'Y' && opt != 'n' && opt != 'N'))
+    {
+        cin.clear();
+        cin.ignore(10000,'\n');
+        cout << "\nInvalid input, try again." << endl;
+        cout << "Do you want to try again(Y/N): ";
+        cin >> opt;
+    }
+    return opt;
+}
+
+int main()
+{
+    char opt;
+    do
+    {
+        home();
+
+        cout << "Please choose the type of riddle game\n";
+        for (int i=0; i<3; i++)
+        {
+            cout << i+1 << ". " << type_name[i] << endl;
+        }
+        int type = check_choice("Type(1/2/3): ") - 1;
+
+        cout << "\nPlease choose the difficulty of riddle game\n";
+        for (int i=0; i<3; i++)
+        {
+            cout << i+1 << ". " << diff_name[i] << endl;
+        }
+        int diff = check_choice("Difficulty(1/2/3): ") - 1;
+
+        system("cls");
+
+        ask_question(type,diff);
+
+        opt = ask_option();
+
+        if (opt == 'y' || opt == 'Y')
+            system("cls");
+        else
+            break;
+    }
+    while (opt == 'y' || opt == 'Y');
+
+}
