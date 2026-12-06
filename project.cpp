@@ -108,7 +108,7 @@ const string hint[3][3][q_size] = {
                                             "You see lots of me at birthday parties."
                                         },
                                         {//Hard
-                                            "I am long flowing water where little fish swim.",
+                                            "I am long flowing water where little fish can't swim.",
                                             "I stays the same size so you need bigger ones as you grow taller.",
                                             "I live inside pencil case."
                                         }
@@ -160,7 +160,7 @@ int check_choice(string prompt)
     return choice;
 }
 
-void ask_question(int type, int diff)
+int ask_question(int type, int diff)
 {
     int earn_score = 0;
     cout << "-----------------------  "  << type_name[type] << " - " << diff_name[diff] << "  -----------------------" << endl;
@@ -181,8 +181,7 @@ void ask_question(int type, int diff)
             earn_score -= 5;
             if (hp == 0)
             {
-                cout << "Game over! You ran out of HP." << endl;
-                return;
+                return earn_score;
             }
             cout << "\nWrong, let's try again." << endl;
             cout << "Hint: " <<hint[type][diff][i] << endl << endl;
@@ -211,49 +210,62 @@ void ask_question(int type, int diff)
             cout << "   + 30p !!!   \n\n";
             }
     }
-    cout << "\nCongratulations! You finished all the riddles of this section!" << endl;
-    cout << "You earned " << earn_score << "p in this section!" << endl;
-    cout << "===============================================================" << endl << endl;
+return earn_score;
 }
 
-void print_worksheet(int type,int diff)
-{
-    cout << "                           Final Review                          " << endl;
-    cout << "=================================================================" << endl;
-    cout << "Remaining HP: " << hp << endl;
-    cout << "Correct count:" << correct_count << endl;
+void print_worksheet(int type,int diff, int earn_score)
+{   if (hp==0){
+    cout << "Oops! Game over. You ran out of HP..." << endl;
+}
+    else{
+    cout << "\nCongratulations! You finished all the riddles of this section!" << endl;
+    cout << "You earned " << earn_score << "p in this section!" << endl;
+    }
+    cout << "=====================================================================================================" << endl;
+    cout << "\t\t\t\t     " << type_name[type] << " - " << diff_name[diff] << endl;
+    cout << "=====================================================================================================" << endl;
+
+    cout << "Remaining HP: " << hp;
+    cout << "\t\t\tYour Achievement:" << correct_count << "/" << q_size;
+    cout << "\t\tCurrent Score: " << score << endl;
 
     if (hp == 5 && correct_count == 3)
     {
-        cout << "\nRank: S (Riddle Master) - Flawless victory! Not a single scratch on your brain." << endl;
-        cout << "Congratulations! Hidden achievement unlocked!: Hitless Master\n";
+        cout << "\nRank: S (Riddle Master) - Unbelievable!!! You got 100% correct for all questions on your first try! " << endl;
     }
-    else if (hp > 0 && correct_count >= 2)
-        cout << "\nRank: A (Sharp Mind) - Good job! You survived the brainteasers with style.\n";
-    else if (hp > 0 && correct_count == 1)
-        cout << "\nRank: B (Lucky Survivor) - That was a close call, hanging by a thread.\n";
+     else if (hp >= 3 && correct_count == 3)
+        cout << "\nRank: A (Elite) - Superb! Your achievement is amazing!!\n";
+    else if (hp > 0 && correct_count == 3)
+        cout << "\nRank: B (Intermediate) - Excellent! You survived and solved all the riddles!\n";
+    else if (hp = 0 && correct_count == 2)
+        cout << "\nRank: C (Novice) - Great job! You have a good try.\n";
+    else if (hp = 0 && correct_count == 1)
+        cout << "\nRank: D (Beginner) - Well done! Every step is a new discovery. Keep up your effort.\n";
     else
-        cout << "\nRank: F (Out of Lives) - The riddles got the best of you this time. Try again!\n";
+        cout << "\nRank: F (Out of Lives) - Don't give up. Failure is the mother of success. Try again!\n";
 
-    cout << endl << "                         Question Review                         " << endl;
-    cout << "=================================================================";
+    cout << endl << "=====================================================================================================" << endl;
+    cout << "\t\t\t\t\tQuestion                         " << endl;
+    cout << "=====================================================================================================";
     for (int i=0; i<q_size; i++)
     {
         cout << endl << "Q" << i+1 << ". " <<question[type][diff][i] << endl;
-        cout << "Your answer:" << player_ans[i] << endl;
         if (player_ans[i] != answer[type][diff][i])
         {
-            cout << "-------------------------------------------------------" << endl;
-            cout << "The correct answer for Q" << i+1 << " " << answer[type][diff][i] << "."<< endl << endl;
+            cout << "Your answer:" << player_ans[i] << " X" << endl;
+            cout << "Correct Answer: "<< answer[type][diff][i] << endl << endl;
         }
+        else
+            cout << "Your answer:" << player_ans[i]   << endl;
     }
+    cout << "=====================================================================================================";
 }
 
 char ask_option()
 {
     char opt;
 
-    cout << "\nDo you want to try again(Y/N): ";
+    cout << "\n\nDo you want to try again(Y/N): ";
     cin >> opt;
 
     while(!cin >> opt || (opt != 'y' && opt != 'Y' && opt != 'n' && opt != 'N'))
@@ -290,11 +302,11 @@ int main()
 
         system("cls");
 
-        ask_question(type,diff);
+        int earn_score = ask_question(type,diff);
 
         system("cls");
 
-        print_worksheet(type,diff);
+        print_worksheet(type,diff, earn_score);
 
         opt = ask_option();
 
