@@ -1,8 +1,9 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 const int q_size = 3;
-int score = 0;
+int score = 0, hp = 5, correct_count =0;
 
 const string type_name[3] = {"Animal","Object","Nature"};
 const string diff_name[3] = {"Easy","Medium","Hard"};
@@ -17,7 +18,7 @@ const string question[3][3][q_size] = {
         {//Medium
             "The English alphabet goes from A to Z but my name goes from Z to A. What am I?",
             "I have colorful wings and dance from flower to flower in the garden. What am I?",
-            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when walk."
+            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when walk.What am I?"
         },
         {//Hard
             "I jumps when walk and sits when stands. What am I?",
@@ -29,7 +30,7 @@ const string question[3][3][q_size] = {
         {// Easy
             "I have a tail and a head, but no body. What am I?",
             "I start as a tree but end as something you write on. What am I?",
-            "I am round and bouncy! Bounce me with your hands or kick me with your feet."
+            "I am round and bouncy! Bounce me with your hands or kick me with your feet. What am I?"
         },
         {//Medium
             "I have cities but no houses, mountains but no trees, water but no fish. What am I?",
@@ -131,6 +132,8 @@ const string hint[3][3][q_size] = {
                                     }
                                 };
 
+string player_ans[q_size];
+
 void home()
 {
     cout << "Hello! Welcome to the Riddle Game!" << endl;
@@ -159,8 +162,7 @@ int check_choice(string prompt)
 
 void ask_question(int type, int diff)
 {
-    string player_ans;
-    int hp=5, earn_score = 0;
+    int earn_score = 0;
     cout << "-----------------------  "  << type_name[type] << " - " << diff_name[diff] << "  -----------------------" << endl;
         cout << "There are " << q_size << " questions for this section.\nAnswer the questions. Type your answers in lowercase. "<<endl;
         cout << "Think carefully before you answer, you only have 5 HP. Good Luck!" << endl << endl;
@@ -171,8 +173,8 @@ void ask_question(int type, int diff)
         cout << "Current HP: " << hp << "\tScore: " << score << endl << "-------------------------"<< endl;
         cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
         cout << " A: ";
-        getline (cin, player_ans);
-        while (player_ans != answer[type][diff][i])
+        getline (cin, player_ans[i]);
+        while (player_ans[i] != answer[type][diff][i])
         {
             hp = hp -1;
             score = score - 5;
@@ -189,9 +191,10 @@ void ask_question(int type, int diff)
             cout << "\nCurrent HP: " << hp << "\tScore: " << score << endl << "-------------------------"<< endl;
             cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
             cout << " A: ";
-            getline (cin, player_ans);
+            getline (cin, player_ans[i]);
         }
         cout << "\nGood! That's right!\n\n";
+        correct_count ++;
         if (diff == 0){
             score = score + 10;
             earn_score +=10;
@@ -211,6 +214,39 @@ void ask_question(int type, int diff)
     cout << "\nCongratulations! You finished all the riddles of this section!" << endl;
     cout << "You earned " << earn_score << "p in this section!" << endl;
     cout << "===============================================================" << endl << endl;
+}
+
+void print_worksheet(int type,int diff)
+{
+    cout << "                           Final Review                          " << endl;
+    cout << "=================================================================" << endl;
+    cout << "Remaining HP: " << hp << endl;
+    cout << "Correct count:" << correct_count << endl;
+
+    if (hp == 5 && correct_count == 3)
+    {
+        cout << "\nRank: S (Riddle Master) - Flawless victory! Not a single scratch on your brain." << endl;
+        cout << "Congratulations! Hidden achievement unlocked!: Hitless Master\n";
+    }
+    else if (hp > 0 && correct_count >= 2)
+        cout << "\nRank: A (Sharp Mind) - Good job! You survived the brainteasers with style.\n";
+    else if (hp > 0 && correct_count == 1)
+        cout << "\nRank: B (Lucky Survivor) - That was a close call, hanging by a thread.\n";
+    else
+        cout << "\nRank: F (Out of Lives) - The riddles got the best of you this time. Try again!\n";
+
+    cout << endl << "                         Question Review                         " << endl;
+    cout << "=================================================================";
+    for (int i=0; i<q_size; i++)
+    {
+        cout << endl << "Q" << i+1 << ". " <<question[type][diff][i] << endl;
+        cout << "Your answer:" << player_ans[i] << endl;
+        if (player_ans[i] != answer[type][diff][i])
+        {
+            cout << "-------------------------------------------------------" << endl;
+            cout << "The correct answer for Q" << i+1 << " " << answer[type][diff][i] << "."<< endl << endl;
+        }
+    }
 }
 
 char ask_option()
@@ -256,10 +292,20 @@ int main()
 
         ask_question(type,diff);
 
+        system("cls");
+
+        print_worksheet(type,diff);
+
         opt = ask_option();
 
         if (opt == 'y' || opt == 'Y')
-            system("cls");
+            {
+                system("cls");
+                hp = 5;
+                correct_count = 0;
+                for (int i=0; i<q_size; i++)
+                    player_ans[i]="";
+            }
         else{
             cout << "\n\nYour score: " << score << endl;
             cout << "Thank you! See you next time. :)" << endl;
