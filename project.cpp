@@ -170,7 +170,7 @@ int ask_question(int type, int diff)
     for (int i=0; i<q_size; i++)
     {
         cout << "===============================================================" << endl;
-        cout << "Current HP: " << hp << "\tScore: " << score << endl << "-------------------------"<< endl;
+        cout << "Current HP: " << hp << "\tScore: " << score  << "p"<< endl << "-------------------------"<< endl;
         cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
         cout << " A: ";
         getline (cin, player_ans[i]);
@@ -187,7 +187,7 @@ int ask_question(int type, int diff)
             cout << "Hint: " <<hint[type][diff][i] << endl << endl;
 
 
-            cout << "\nCurrent HP: " << hp << "\tScore: " << score << endl << "-------------------------"<< endl;
+            cout << "\nCurrent HP: " << hp << "\tScore: " << score  << "p" << endl << "-------------------------"<< endl;
             cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
             cout << " A: ";
             getline (cin, player_ans[i]);
@@ -227,7 +227,7 @@ void print_worksheet(int type,int diff, int earn_score)
 
     cout << "Remaining HP: " << hp;
     cout << "\t\t\tYour Achievement:" << correct_count << "/" << q_size;
-    cout << "\t\tCurrent Score: " << score << endl;
+    cout << "\t\tCurrent Score: " << score << "p"<< endl;
 
     if (hp == 5 && correct_count == 3)
     {
@@ -252,11 +252,11 @@ void print_worksheet(int type,int diff, int earn_score)
         cout << endl << "Q" << i+1 << ". " <<question[type][diff][i] << endl;
         if (player_ans[i] != answer[type][diff][i])
         {
-            cout << "Your answer:" << player_ans[i] << " X" << endl;
+            cout << "Your last answer: " << player_ans[i] << " X" << endl;
             cout << "Correct Answer: "<< answer[type][diff][i] << endl << endl;
         }
         else
-            cout << "Your answer:" << player_ans[i]   << endl;
+            cout << "Your answer: " << player_ans[i]   << "  (Correct)" << endl;
     }
     cout << "=====================================================================================================";
 }
@@ -282,23 +282,30 @@ char ask_option()
 int main()
 {
     char opt;
+    string confirm_start;
     do
     {
         home();
 
-        cout << "Please choose the type of riddle game\n";
+        cout << "--------------------------------------------";
+        cout << "\nPlease choose the type of riddle game\n";
         for (int i=0; i<3; i++)
         {
             cout << i+1 << ". " << type_name[i] << endl;
         }
-        int type = check_choice("Type(1/2/3): ") - 1;
+        int type = check_choice("\nType (1/2/3) :  ") - 1;
 
+        cout << "\n--------------------------------------------";
         cout << "\nPlease choose the difficulty of riddle game\n";
         for (int i=0; i<3; i++)
         {
             cout << i+1 << ". " << diff_name[i] << endl;
         }
-        int diff = check_choice("Difficulty(1/2/3): ") - 1;
+        int diff = check_choice("\nDifficulty (1/2/3) : ") - 1;
+        cout << "\n--------------------------------------------";
+        cout << "\nAre you ready to start the game? \n" << "Enter any key to start \n>> ";
+        cin >> confirm_start;
+        cin.ignore(10000, '\n');
 
         system("cls");
 
