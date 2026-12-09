@@ -165,9 +165,11 @@ int check_choice(string prompt)
 
 void coutdown()
 {
-    for (int i=5; i>1; i--)
+
+    for (int i=5; i>=1; i--)
     {
         system("cls");
+        cout << "Are you ready? The riddle games will start soon.\n\n";
         cout  << "\n\n\n\t\t\t" << i << endl;
         this_thread::sleep_for(chrono::seconds(1));
     }
@@ -187,12 +189,12 @@ int ask_question(int type, int diff)
 {
     int earn_score = 0;
     cout << "-----------------------  "  << type_name[type] << " - " << diff_name[diff] << "  -----------------------" << endl;
-        cout << "There are " << q_size << " questions for this section.\nAnswer the questions. Type your answers in lowercase. "<<endl;
+        cout << "There are " << q_size << " questions for this section. Answer the questions. "<<endl;
         cout << "Think carefully before you answer, you only have 5 HP. Good Luck!" << endl << endl;
 
     for (int i=0; i<q_size; i++)
     {
-        cout << "===============================================================" << endl;
+        cout << "================================================================" << endl;
         cout << "Current HP: " << hp << "\tScore: " << score  << "p"<< endl << "-------------------------"<< endl;
         cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
         cout << " A: ";
@@ -328,10 +330,8 @@ int main()
             cout << i+1 << ". " << diff_name[i] << endl;
         }
         int diff = check_choice("\nDifficulty (1/2/3) : ") - 1;
-        cout << "\n--------------------------------------------";
-        cout << "\nAre you ready to start the game? \n" << "Enter any key to start \n>> ";
-        cin >> confirm_start;
-        cin.ignore(10000, '\n');
+
+
 
         coutdown();
 
@@ -354,7 +354,7 @@ int main()
                     player_ans[i]="";
             }
         else{
-            cout << "\n\nYour score: " << score << endl;
+            cout << "\n\nYour score: " << score << "p" << endl;
             cout << "Thank you! See you next time. :)" << endl;
             break;
         }
