@@ -1,5 +1,8 @@
 #include <iostream>
 #include <string>
+#include <cctype>
+#include <chrono>
+#include <thread>
 using namespace std;
 
 const int q_size = 3;
@@ -160,6 +163,26 @@ int check_choice(string prompt)
     return choice;
 }
 
+void coutdown()
+{
+    for (int i=5; i>1; i--)
+    {
+        system("cls");
+        cout  << "\n\n\n\t\t\t" << i << endl;
+        this_thread::sleep_for(chrono::seconds(1));
+    }
+    system("cls");
+    cout  << "\n\n\n\t\t\tGo!" << endl;
+    this_thread::sleep_for(chrono::milliseconds(600));
+}
+
+void transform_ans(string& ans)
+{
+    for (int i=0; i<ans.length(); i++)
+        ans[i] = tolower(ans[i]);
+
+}
+
 int ask_question(int type, int diff)
 {
     int earn_score = 0;
@@ -174,6 +197,8 @@ int ask_question(int type, int diff)
         cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
         cout << " A: ";
         getline (cin, player_ans[i]);
+        transform_ans(player_ans[i]);
+
         while (player_ans[i] != answer[type][diff][i])
         {
             hp = hp -1;
@@ -191,6 +216,7 @@ int ask_question(int type, int diff)
             cout << "Q" << i+1 << ": " << question[type][diff][i] << endl;
             cout << " A: ";
             getline (cin, player_ans[i]);
+            transform_ans(player_ans[i]);
         }
         cout << "\nGood! That's right!\n\n";
         correct_count ++;
@@ -306,6 +332,8 @@ int main()
         cout << "\nAre you ready to start the game? \n" << "Enter any key to start \n>> ";
         cin >> confirm_start;
         cin.ignore(10000, '\n');
+
+        coutdown();
 
         system("cls");
 
