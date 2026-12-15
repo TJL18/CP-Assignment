@@ -135,7 +135,75 @@ const string hint[3][3][q_size] = {
                                     }
                                 };
 
+
 string player_ans[q_size];
+
+//function  declaration
+void home();
+int check_choice(string prompt);
+void coutdown();
+void transform_ans(string& ans);
+int ask_question(int type, int diff);
+void print_worksheet(int type,int diff, int earn_score);
+char ask_option();
+
+int main()
+{
+    char opt;
+    string confirm_start;
+    do
+    {
+        home();
+
+        cout << "--------------------------------------------";
+        cout << "\nPlease choose the type of riddle game\n";
+        for (int i=0; i<3; i++)
+        {
+            cout << i+1 << ". " << type_name[i] << endl;
+        }
+        int type = check_choice("\nType (1/2/3) :  ") - 1;
+
+        cout << "\n--------------------------------------------";
+        cout << "\nPlease choose the difficulty of riddle game\n";
+        for (int i=0; i<3; i++)
+        {
+            cout << i+1 << ". " << diff_name[i] << endl;
+        }
+        int diff = check_choice("\nDifficulty (1/2/3) : ") - 1;
+
+
+
+        coutdown();
+
+        system("cls");
+
+        int earn_score = ask_question(type,diff);
+
+        system("cls");
+
+        print_worksheet(type,diff, earn_score);
+
+        opt = ask_option();
+
+        if (opt == 'y' || opt == 'Y')
+            {
+                system("cls");
+                hp = 5;
+                correct_count = 0;
+                for (int i=0; i<q_size; i++)
+                    player_ans[i]="";
+            }
+        else{
+            cout << "\n\nYour score: " << score << "p" << endl;
+            cout << "Thank you! See you next time. :)" << endl;
+            break;
+        }
+    }
+    while (opt == 'y' || opt == 'Y');
+
+}
+
+
 
 void home()
 {
@@ -307,58 +375,4 @@ char ask_option()
     return opt;
 }
 
-int main()
-{
-    char opt;
-    string confirm_start;
-    do
-    {
-        home();
 
-        cout << "--------------------------------------------";
-        cout << "\nPlease choose the type of riddle game\n";
-        for (int i=0; i<3; i++)
-        {
-            cout << i+1 << ". " << type_name[i] << endl;
-        }
-        int type = check_choice("\nType (1/2/3) :  ") - 1;
-
-        cout << "\n--------------------------------------------";
-        cout << "\nPlease choose the difficulty of riddle game\n";
-        for (int i=0; i<3; i++)
-        {
-            cout << i+1 << ". " << diff_name[i] << endl;
-        }
-        int diff = check_choice("\nDifficulty (1/2/3) : ") - 1;
-
-
-
-        coutdown();
-
-        system("cls");
-
-        int earn_score = ask_question(type,diff);
-
-        system("cls");
-
-        print_worksheet(type,diff, earn_score);
-
-        opt = ask_option();
-
-        if (opt == 'y' || opt == 'Y')
-            {
-                system("cls");
-                hp = 5;
-                correct_count = 0;
-                for (int i=0; i<q_size; i++)
-                    player_ans[i]="";
-            }
-        else{
-            cout << "\n\nYour score: " << score << "p" << endl;
-            cout << "Thank you! See you next time. :)" << endl;
-            break;
-        }
-    }
-    while (opt == 'y' || opt == 'Y');
-
-}
