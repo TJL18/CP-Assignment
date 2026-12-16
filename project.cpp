@@ -337,9 +337,9 @@ void print_worksheet(int type,int diff, int earn_score)
         cout << "\nRank: A (Elite) - Superb! Your achievement is amazing!!\n";
     else if (hp > 0 && correct_count == 3)
         cout << "\nRank: B (Intermediate) - Excellent! You survived and solved all the riddles!\n";
-    else if (hp = 0 && correct_count == 2)
+    else if (hp == 0 && correct_count == 2)
         cout << "\nRank: C (Novice) - Great job! You have a good try.\n";
-    else if (hp = 0 && correct_count == 1)
+    else if (hp == 0 && correct_count == 1)
         cout << "\nRank: D (Beginner) - Well done! Every step is a new discovery. Keep up your effort.\n";
     else
         cout << "\nRank: F (Out of Lives) - Don't give up. Failure is the mother of success. Try again!\n";
