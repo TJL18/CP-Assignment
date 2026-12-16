@@ -5,11 +5,13 @@
 #include <thread>
 using namespace std;
 
+//Global variables declaration
 const int q_size = 3;
 int score = 0, hp = 5, correct_count =0;
 
-const string type_name[3] = {"Animal","Object","Nature"};
-const string diff_name[3] = {"Easy","Medium","Hard"};
+//Arrays declaration
+const string type_name[3] = {"Animal","Object","Nature"};   //Riddle Type Array
+const string diff_name[3] = {"Easy","Medium","Hard"};   //Riddle Difficulty Levels Array
 
 const string question[3][3][q_size] = {
     {//Animal
@@ -136,21 +138,22 @@ const string hint[3][3][q_size] = {
                                 };
 
 
-string player_ans[q_size];
+string player_ans[q_size];      //Array storing player answers
 
-//function  declaration
-void home();
-int check_choice(string prompt);
-void coutdown();
-void transform_ans(string& ans);
-int ask_question(int type, int diff);
-void print_worksheet(int type,int diff, int earn_score);
-char ask_option();
+//function declaration
+void home();         // Homepage header : displays the welcome message and the player's current total score
+int check_choice(string prompt);        //show user prompt and read user choice, repeats until the input is valid
+void coutdown();        //Countdown before game start
+void transform_ans(string& ans);        //Convert player answer into lowerspaces and remove spaces
+int ask_question(int type, int diff);       //Asks questions, gives hint, deducts HP, calculate scores for each round
+void print_worksheet(int type,int diff, int earn_score);        //Prints game review and summary of performance
+char ask_option();      //Ask whether player wants to play again or end the game
 
+//Main function
 int main()
 {
     char opt;
-    string confirm_start;
+
     do
     {
         home();
@@ -170,8 +173,6 @@ int main()
             cout << i+1 << ". " << diff_name[i] << endl;
         }
         int diff = check_choice("\nDifficulty (1/2/3) : ") - 1;
-
-
 
         coutdown();
 
@@ -204,7 +205,7 @@ int main()
 }
 
 
-
+//function definition
 void home()
 {
     cout << "Hello! Welcome to the Riddle Game!" << endl;
@@ -248,9 +249,12 @@ void coutdown()
 
 void transform_ans(string& ans)
 {
-    for (int i=0; i<ans.length(); i++)
-        ans[i] = tolower(ans[i]);
+    ans.erase(0, ans.find_first_not_of(' '));
+    ans.erase(ans.find_last_not_of(' ') + 1);
 
+    for (int i=0; i<ans.length(); i++){
+        ans[i] = tolower(ans[i]);
+    }
 }
 
 int ask_question(int type, int diff)
