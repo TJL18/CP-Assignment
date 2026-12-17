@@ -3,6 +3,7 @@
 #include <cctype>
 #include <chrono>
 #include <thread>
+#include <cstdlib>
 using namespace std;
 
 //Global variables declaration
@@ -23,10 +24,10 @@ const string question[3][3][q_size] = {
         {//Medium
             "The English alphabet goes from A to Z but my name goes from Z to A. What am I?",
             "I have colorful wings and dance from flower to flower in the garden. What am I?",
-            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when walk.What am I?"
+            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when I walk.What am I?"
         },
         {//Hard
-            "I jumps when walk and sits when stands. What am I?",
+            "I jumps when I walk and sit when stands. What am I?",
             "I hide my treasure in the tree hollows, my tail is big and fluffy. What am I?",
             "I live at the freezing south, have wings I cannot fly with, and swim beneath the ice. What am I?"
         }
@@ -39,13 +40,13 @@ const string question[3][3][q_size] = {
         },
         {//Medium
             "I have cities but no houses, mountains but no trees, water but no fish. What am I?",
-            "I have two hands, a round face that spin all day, but I never move from sport. What am I?",
+            "I have two hands, a round face that spins all day, but I never move from spot. What am I?",
             "Blow me up and I grow big and round! What am I?"
         },
         {//Hard
             "I go up and down, but never move. What am I?",
             "I have a neck without head, two arms without hands, and a body you can slip right into. What am I?",
-            "I more eat, the smaller I get. What am I?"
+            "The more I eat, the smaller I get. What am I?"
         }
     },
     {//Nature
@@ -60,7 +61,7 @@ const string question[3][3][q_size] = {
             "I come out at night. Sometimes I look like a curved boat, and sometimes like a round plate. What am I?"
         },
         {//Hard
-            "I grows when i eats, but dies when i drinks. What am I?",
+            "I grow when i eat, but die when I drink. What am I?",
             "You cannot see me and I always touch you. What am I?",
             "I follow you everywhere in the sunshine, but I hide when it gets dark. What am I?"
         }
@@ -91,12 +92,12 @@ const string hint[3][3][q_size] = {
                                             "I love bananas and make cheeky faces."
                                         },
                                         {//Medium
-                                            "I looks like a horse in black and white pajamas.",
+                                            "I look like a horse in black and white pajamas.",
                                             "I used to be a fuzzy caterpillar.",
                                             "I am the biggest animal on land."
                                         },
                                         {//Hard
-                                            "I has a pocket and loves to hop.",
+                                            "I have a pocket and loves to hop.",
                                             "I am a super fast tree climber.",
                                             "I am a chubby black-and-white animal."
                                         }
@@ -105,7 +106,7 @@ const string hint[3][3][q_size] = {
                                         {//Easy
                                             "I make a clink-clink sound when shaken.",
                                             "Books are made of many sheets of me.",
-                                            "I have no front and no back, looks the same no matter how I rolls."
+                                            "I have no front and no back, looks the same no matter how I roll."
                                         },
                                         {//Medium
                                             "I am a drawing that helps you not get lost.",
@@ -113,14 +114,14 @@ const string hint[3][3][q_size] = {
                                             "You see lots of me at birthday parties."
                                         },
                                         {//Hard
-                                            "I am long flowing water where little fish can't swim.",
-                                            "I stays the same size so you need bigger ones as you grow taller.",
-                                            "I live inside pencil case."
+                                            "You use me to get from one floor to another.",
+                                            "I stay the same size so you need bigger ones as you grow taller.",
+                                            "I live inside a pencil case."
                                         }
                                     },
                                     {//Nature
                                         {//Easy
-                                            "You need a umbrella when I fall down!",
+                                            "You need an umbrella when I fall down!",
                                             "Sunflowers always turn to face me.",
                                             "I have seven bright colors."
                                         },
@@ -143,7 +144,7 @@ string player_ans[q_size];      //Array storing player answers
 //function declaration
 void home();         // Homepage header : displays the welcome message and the player's current total score
 int check_choice(string prompt);        //show user prompt and read user choice, repeats until the input is valid
-void coutdown();        //Countdown before game start
+void countdown();        //Countdown before game start
 void transform_ans(string& ans);        //Convert player answer into lowerspaces and remove spaces
 int ask_question(int type, int diff);       //Asks questions, gives hint, deducts HP, calculate scores for each round
 void print_worksheet(int type,int diff, int earn_score);        //Prints game review and summary of performance
@@ -174,7 +175,7 @@ int main()
         }
         int diff = check_choice("\nDifficulty (1/2/3) : ") - 1;
 
-        coutdown();
+        countdown();
 
         system("cls");
 
@@ -232,7 +233,7 @@ int check_choice(string prompt)
     return choice;
 }
 
-void coutdown()
+void countdown()
 {
 
     for (int i=5; i>=1; i--)
@@ -376,6 +377,7 @@ char ask_option()
         cout << "Do you want to try again(Y/N): ";
         cin >> opt;
     }
+    cin.ignore(10000, '\n');
     return opt;
 }
 
