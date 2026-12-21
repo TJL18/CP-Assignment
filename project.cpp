@@ -24,7 +24,7 @@ const string question[3][3][q_size] = {
         {//Medium
             "The English alphabet goes from A to Z but my name goes from Z to A. What am I?",
             "I have colorful wings and dance from flower to flower in the garden. What am I?",
-            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when I walk.What am I?"
+            "My nose is long like a hose, my ears are big like fans, and I stomp loudly when I walk. What am I?"
         },
         {//Hard
             "I jumps when I walk and sit when stands. What am I?",
